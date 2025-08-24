@@ -1,26 +1,31 @@
 # MacOS Refactoring Summary
 
 ## 🎯 Goal
-Refactor the codebase to work seamlessly on MacOS on both x86 (Intel) and Apple Silicon (ARM64) architectures.
+Refactor the DPI bypass tool codebase to work seamlessly on MacOS on both x86 (Intel) and Apple Silicon (ARM64) architectures while maintaining Linux compatibility layer.
 
 ## ✨ Key Improvements
 
-### 1. **Automatic Architecture Detection**
+### 1. **DPI Bypass Compatibility**
+- Maintains Linux compatibility layer for DPI circumvention
+- epoll-shim emulation for macOS
+- PF firewall integration instead of iptables
+
+### 2. **Automatic Architecture Detection**
 - Automatically detects Intel vs Apple Silicon
 - Sets appropriate compilation targets
 - No manual configuration required
 
-### 2. **Dual Architecture Support**
-- **x86_64**: Intel-based Macs
-- **arm64**: Apple Silicon (M1, M2, etc.)
+### 3. **Dual Architecture Support**
+- **x86_64**: Intel-based Macs (Rosetta 2 compatible)
+- **arm64**: Apple Silicon (M1, M2, etc.) - native performance
 - **Universal**: Single binary for both architectures
 
-### 3. **Enhanced Build System**
+### 4. **Enhanced Build System**
 - New `make mac` target for current architecture
 - New `make mac-universal` target for universal binaries
 - Environment variable support (`MACOS_TARGET`)
 
-### 4. **Improved CI/CD**
+### 5. **Improved CI/CD**
 - GitHub Actions now build for both architectures
 - Separate build matrices for x86_64 and ARM64
 - Architecture-specific artifact generation
@@ -101,19 +106,23 @@ make mac-universal
 
 ## 🎉 Benefits
 
+- ✅ **DPI Bypass Ready** - Full DPI circumvention on macOS
 - ✅ **No Manual Configuration** - Works out of the box
 - ✅ **Cross-Architecture** - Supports both Intel and Apple Silicon
 - ✅ **Universal Binaries** - Single binary for both architectures
 - ✅ **Better Performance** - Architecture-specific optimizations
 - ✅ **Easier Development** - Simplified build process
 - ✅ **CI/CD Integration** - Automated testing for both architectures
+- ✅ **PF Firewall** - Automatic macOS firewall configuration
 
 ## 🔮 Future Plans
 
 - [ ] Support for newer MacOS versions
+- [ ] Enhanced PF rule optimization
+- [ ] Better epoll-shim performance
+- [ ] Cross-compilation from Linux to MacOS
+- [ ] Automated DPI bypass testing
 - [ ] Performance benchmarking tools
-- [ ] Cross-compilation from Linux
-- [ ] Automated architecture testing
 
 ## 🤝 Contributing
 
@@ -132,3 +141,5 @@ For issues or questions related to MacOS support:
 **Status**: ✅ Complete and Ready for Production
 **Compatibility**: Backward Compatible
 **Architectures**: x86_64, arm64, Universal
+**DPI Bypass**: ✅ Full macOS Support
+**Firewall**: ✅ PF Integration

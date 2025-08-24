@@ -35,6 +35,8 @@ make mac-universal
 - **Target Setting**: Correct compilation targets are set
 - **Binary Selection**: Appropriate binaries are installed
 - **Configuration**: System is configured for your MacOS version
+- **DPI Bypass Setup**: PF firewall rules are configured
+- **Service Configuration**: DPI bypass service is configured
 
 ## 🛠️ Manual Override (Optional)
 
@@ -96,20 +98,30 @@ sudo /opt/zapret/init.d/macos/zapret status
 
 ## 🎯 What You Get
 
+- ✅ **DPI Bypass Ready** - Full DPI circumvention on macOS
 - ✅ **Automatic Detection** - No manual configuration
 - ✅ **Cross-Architecture** - Works on Intel and Apple Silicon
 - ✅ **Universal Support** - Single binary for both architectures
 - ✅ **Performance Optimized** - Native for your architecture
 - ✅ **Easy Installation** - One-command setup
+- ✅ **PF Firewall** - Automatic macOS firewall configuration
 
 ## 🔄 Next Steps
 
 After successful installation:
 
 1. **Configure**: Edit `/opt/zapret/config`
-2. **Start Service**: `sudo /opt/zapret/init.d/macos/zapret start`
-3. **Test**: Verify traffic is being processed
-4. **Customize**: Add custom rules as needed
+2. **Start Firewall**: `sudo /opt/zapret/init.d/macos/zapret start-fw`
+3. **Start Service**: `sudo /opt/zapret/init.d/macos/zapret start`
+4. **Test**: Verify DPI bypass is working
+5. **Customize**: Add custom rules as needed
+
+## 🔥 DPI Bypass Features
+
+- **Transparent Proxy**: Automatic traffic redirection
+- **Host Filtering**: Dynamic domain blocking
+- **PF Integration**: macOS firewall automation
+- **Performance**: Native architecture optimization
 
 ---
 

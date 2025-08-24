@@ -1,7 +1,22 @@
 # MacOS Refactoring Changelog
 
 ## Overview
-This changelog documents the refactoring changes made to improve MacOS compatibility for both x86_64 and Apple Silicon (ARM64) architectures.
+This changelog documents the refactoring changes made to improve MacOS compatibility for the DPI bypass tool, ensuring it works on both x86_64 and Apple Silicon (ARM64) architectures while maintaining Linux compatibility layer.
+
+## DPI Bypass Context
+
+### What This Tool Does
+This is a **DPI (Deep Packet Inspection) circumvention tool** that:
+- Bypasses HTTP/HTTPS website blocking
+- Resists signature TCP/UDP protocol discovery
+- Works through transparent proxy and packet modification
+- Uses PF (Packet Filter) on macOS instead of iptables
+
+### Key Components
+- **tpws**: Transparent proxy for stream-level modification
+- **nfqws/dvtws**: Packet-level modification (Linux/BSD)
+- **epoll-shim**: Linux compatibility layer for macOS
+- **PF Integration**: macOS firewall configuration
 
 ## Changes Made
 
@@ -146,21 +161,26 @@ make mac-universal         # Build universal binary (x86_64 + ARM64)
 
 ## Benefits
 
-1. **Automatic Detection**: No manual configuration needed
-2. **Cross-Architecture Support**: Works on both Intel and Apple Silicon
-3. **Universal Binaries**: Single binary works on both architectures
-4. **Better Performance**: Architecture-specific optimizations
-5. **Easier Development**: Simplified build process
-6. **CI/CD Integration**: Automated testing for both architectures
+1. **DPI Bypass Ready**: Full DPI circumvention on macOS
+2. **Automatic Detection**: No manual configuration needed
+3. **Cross-Architecture Support**: Works on both Intel and Apple Silicon
+4. **Universal Binaries**: Single binary works on both architectures
+5. **Better Performance**: Architecture-specific optimizations
+6. **Easier Development**: Simplified build process
+7. **CI/CD Integration**: Automated testing for both architectures
+8. **PF Firewall**: Automatic macOS firewall configuration
+9. **Linux Compatibility**: epoll-shim layer for seamless operation
 
 ## Future Improvements
 
 - [ ] Support for newer MacOS target versions
-- [ ] Automatic universal binary detection
-- [ ] Architecture-specific optimization flags
+- [ ] Enhanced PF rule optimization
+- [ ] Better epoll-shim performance
 - [ ] Cross-compilation from Linux to MacOS
+- [ ] Automated DPI bypass testing
 - [ ] Performance benchmarking tools
-- [ ] Automated architecture testing
+- [ ] Enhanced firewall rule management
+- [ ] Better cross-platform compatibility
 
 ## Breaking Changes
 
